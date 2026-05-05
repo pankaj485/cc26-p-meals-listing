@@ -1,37 +1,30 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { UserCard } from "./components/UserCard.js";
-import type { ApiRes, UserData } from "./types.js";
+import { MealCard } from "./components/Meal.js";
+import type { ApiRes, Meal } from "./types.js";
 
 function App() {
-  const [users, SetUsers] = useState<UserData[]>([]);
+  const [meals, setMeals] = useState<Meal[]>([]);
 
   useEffect(() => {
-    const API_ENDPOINT = "https://api.freeapi.app/api/v1/public/randomusers";
+    const API_ENDPOINT = "https://api.freeapi.app/api/v1/public/meals";
 
     fetch(API_ENDPOINT)
       .then((_) => _.json())
       .then((res: ApiRes) => {
         if (res.success && res.statusCode === 200) {
-          const usersData = res.data.data;
-          SetUsers(usersData);
-          console.log(usersData[0]);
+          setMeals(res.data.data);
         }
       });
   }, []);
 
   return (
     <div className="bg-slate-200 p-4 w-max-[1200px]">
-      <h1 className="text-center text-2xl font-semibold">
-        {" "}
-        FreeAPI Users Data
-      </h1>
+      <h1 className="text-center text-2xl font-semibold">FreeAPI Meals</h1>
 
-      <p></p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 m-4 max-w-300 mx-auto mt-10">
-        {users?.map((user, i) => (
-          <UserCard key={i} user={user} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 m-4 max-w-300 mx-auto mt-10">
+        {meals?.map((meal) => (
+          <MealCard key={meal.idMeal} meal={meal} />
         ))}
       </div>
     </div>
